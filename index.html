@@ -53,6 +53,13 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register(new URL('sow-bible-worker.js',document.baseURI),
+          {scope: new URL('./',document.baseURI).pathname, updateViaCache:'none'})
+        .catch(() => console.warn('Offline download unavailable'));
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
